@@ -1,0 +1,347 @@
+{
+  "project": "Rooftop Solar Yield Estimator (Case Study 122)",
+  "seed": 42,
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "degree_grid": [
+    1,
+    2,
+    3
+  ],
+  "n_samples": 700,
+  "n_train": 560,
+  "n_test": 140,
+  "best_params": {
+    "degree": 3,
+    "alpha": 0.31622776601683794
+  },
+  "best_cv_rmse_kwh": 706.3989798069063,
+  "train_metrics": {
+    "rmse_kwh": 661.1652491628242,
+    "mae_kwh": 475.75859240110316,
+    "r2": 0.9895608805628705
+  },
+  "test_metrics": {
+    "rmse_kwh": 784.9305714204899,
+    "mae_kwh": 555.6481105726845,
+    "r2": 0.9858226835162508
+  },
+  "baseline_linear_ridge": {
+    "best_alpha": 1.0,
+    "best_cv_rmse_kwh": 1875.5216220877708,
+    "test_metrics": {
+      "rmse_kwh": 1940.752006922428,
+      "mae_kwh": 1457.5082556299112,
+      "r2": 0.913329433817013
+    }
+  },
+  "residuals": {
+    "mean_kwh": 64.76398226352372,
+    "std_kwh": 785.0630181242398
+  },
+  "target_summary": {
+    "mean_kwh": 10657.224728571427,
+    "min_kwh": 1218.29,
+    "max_kwh": 31795.06
+  },
+  "training_ranges": {
+    "panel_area_m2": [
+      10.0,
+      100.0
+    ],
+    "tilt_angle_deg": [
+      5.0,
+      45.0
+    ],
+    "avg_irradiance_kwh_m2_day": [
+      3.0,
+      7.0
+    ],
+    "shading_pct": [
+      0.0,
+      100.0
+    ]
+  },
+  "baseline_rooftop": {
+    "panel_area_m2": 55.42,
+    "tilt_angle_deg": 24.240000000000002,
+    "avg_irradiance_kwh_m2_day": 4.955,
+    "shading_pct": 26.775
+  },
+  "baseline_prediction_kwh": 11195.580437160916,
+  "baseline_rule_kwh": 11249.906149663573,
+  "sensitivity_model": [
+    {
+      "feature": "panel_area_m2",
+      "range_low": 10.0,
+      "range_high": 100.0,
+      "range_effect_kwh": 18366.82889247954,
+      "range_effect_pct": 164.05428012928627,
+      "step": "+10 m\u00b2",
+      "step_change_kwh": 2015.3304439975327,
+      "step_change_pct": 18.001125134237345
+    },
+    {
+      "feature": "tilt_angle_deg",
+      "range_low": 5.0,
+      "range_high": 45.0,
+      "range_effect_kwh": 762.7802343796302,
+      "range_effect_pct": 6.813226332131676,
+      "step": "+10\u00b0",
+      "step_change_kwh": -230.77752046627938,
+      "step_change_pct": -2.06132698310372
+    },
+    {
+      "feature": "avg_irradiance_kwh_m2_day",
+      "range_low": 3.0,
+      "range_high": 7.0,
+      "range_effect_kwh": 8810.046307086195,
+      "range_effect_pct": 78.69217997705113,
+      "step": "+1 kWh/m\u00b2/day",
+      "step_change_kwh": 2220.6282278294566,
+      "step_change_pct": 19.834864661939626
+    },
+    {
+      "feature": "shading_pct",
+      "range_low": 0.0,
+      "range_high": 100.0,
+      "range_effect_kwh": 10871.855807121494,
+      "range_effect_pct": 97.10846050496052,
+      "step": "+10 % points",
+      "step_change_kwh": -1138.355053282863,
+      "step_change_pct": -10.167896695238593
+    }
+  ],
+  "sensitivity_simulation_rule": [
+    {
+      "feature": "panel_area_m2",
+      "range_low": 10.0,
+      "range_high": 100.0,
+      "range_effect_kwh": 18269.4253603342,
+      "range_effect_pct": 162.39624684229517,
+      "step": "+10 m\u00b2",
+      "step_change_kwh": 2029.9361511482439,
+      "step_change_pct": 18.04402742692168
+    },
+    {
+      "feature": "tilt_angle_deg",
+      "range_low": 5.0,
+      "range_high": 45.0,
+      "range_effect_kwh": 889.5881567898632,
+      "range_effect_pct": 7.907516249070808,
+      "step": "+10\u00b0",
+      "step_change_kwh": -271.03029989551396,
+      "step_change_pct": -2.4091783192664153
+    },
+    {
+      "feature": "avg_irradiance_kwh_m2_day",
+      "range_low": 3.0,
+      "range_high": 7.0,
+      "range_effect_kwh": 9081.65985845697,
+      "range_effect_pct": 80.7265388496468,
+      "step": "+1 kWh/m\u00b2/day",
+      "step_change_kwh": 2270.414964614243,
+      "step_change_pct": 20.18163471241171
+    },
+    {
+      "feature": "shading_pct",
+      "range_low": 0.0,
+      "range_high": 100.0,
+      "range_effect_kwh": 11453.200457789331,
+      "range_effect_pct": 101.80707559175362,
+      "step": "+10 % points",
+      "step_change_kwh": -1145.3200457789353,
+      "step_change_pct": -10.18070755917538
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "panel_area_m2",
+      "rmse_increase_kwh": 6185.284145199193,
+      "std": 325.86736764055604
+    },
+    {
+      "feature": "shading_pct",
+      "rmse_increase_kwh": 3889.2432713908106,
+      "std": 252.37456498236108
+    },
+    {
+      "feature": "avg_irradiance_kwh_m2_day",
+      "rmse_increase_kwh": 3565.5997119816484,
+      "std": 241.86502750427613
+    },
+    {
+      "feature": "tilt_angle_deg",
+      "rmse_increase_kwh": 99.3158996428517,
+      "std": 38.85251218808819
+    }
+  ],
+  "cv_results_best_degree": [
+    {
+      "degree": 3,
+      "alpha": 0.001,
+      "cv_rmse": 710.9853221536266,
+      "cv_rmse_std": 49.146930368425274
+    },
+    {
+      "degree": 3,
+      "alpha": 0.0031622776601683794,
+      "cv_rmse": 710.5708952676804,
+      "cv_rmse_std": 49.35798061633357
+    },
+    {
+      "degree": 3,
+      "alpha": 0.01,
+      "cv_rmse": 709.7632190721071,
+      "cv_rmse_std": 49.68854074740243
+    },
+    {
+      "degree": 3,
+      "alpha": 0.03162277660168379,
+      "cv_rmse": 708.4481689836297,
+      "cv_rmse_std": 49.73401236489306
+    },
+    {
+      "degree": 3,
+      "alpha": 0.1,
+      "cv_rmse": 706.9792072513608,
+      "cv_rmse_std": 48.70885422915516
+    },
+    {
+      "degree": 3,
+      "alpha": 0.31622776601683794,
+      "cv_rmse": 706.3989798069063,
+      "cv_rmse_std": 46.22559798723673
+    },
+    {
+      "degree": 3,
+      "alpha": 1.0,
+      "cv_rmse": 708.7178659533442,
+      "cv_rmse_std": 41.937189145330194
+    },
+    {
+      "degree": 3,
+      "alpha": 3.1622776601683795,
+      "cv_rmse": 719.7401599963754,
+      "cv_rmse_std": 37.23752118712599
+    },
+    {
+      "degree": 3,
+      "alpha": 10.0,
+      "cv_rmse": 751.9681588902529,
+      "cv_rmse_std": 37.19080269004477
+    },
+    {
+      "degree": 3,
+      "alpha": 31.622776601683793,
+      "cv_rmse": 850.1709964392743,
+      "cv_rmse_std": 48.52508082597967
+    },
+    {
+      "degree": 3,
+      "alpha": 100.0,
+      "cv_rmse": 1107.2404025192923,
+      "cv_rmse_std": 83.59472818471232
+    },
+    {
+      "degree": 3,
+      "alpha": 316.2277660168379,
+      "cv_rmse": 1549.9203255420402,
+      "cv_rmse_std": 146.7799275573473
+    },
+    {
+      "degree": 3,
+      "alpha": 1000.0,
+      "cv_rmse": 2280.271582458591,
+      "cv_rmse_std": 268.4131577513969
+    }
+  ],
+  "cv_results_degree_1": [
+    {
+      "degree": 1,
+      "alpha": 0.001,
+      "cv_rmse": 1875.6498522733295,
+      "cv_rmse_std": 150.6296645591955
+    },
+    {
+      "degree": 1,
+      "alpha": 0.0031622776601683794,
+      "cv_rmse": 1875.6494589998788,
+      "cv_rmse_std": 150.6337242859006
+    },
+    {
+      "degree": 1,
+      "alpha": 0.01,
+      "cv_rmse": 1875.6482186791934,
+      "cv_rmse_std": 150.64656238755524
+    },
+    {
+      "degree": 1,
+      "alpha": 0.03162277660168379,
+      "cv_rmse": 1875.644329627759,
+      "cv_rmse_std": 150.68716121327535
+    },
+    {
+      "degree": 1,
+      "alpha": 0.1,
+      "cv_rmse": 1875.6323630893276,
+      "cv_rmse_std": 150.81555773865205
+    },
+    {
+      "degree": 1,
+      "alpha": 0.31622776601683794,
+      "cv_rmse": 1875.597834127385,
+      "cv_rmse_std": 151.22169862786714
+    },
+    {
+      "degree": 1,
+      "alpha": 1.0,
+      "cv_rmse": 1875.5216220877708,
+      "cv_rmse_std": 152.5071132291901
+    },
+    {
+      "degree": 1,
+      "alpha": 3.1622776601683795,
+      "cv_rmse": 1875.6057482553829,
+      "cv_rmse_std": 156.58065051479045
+    },
+    {
+      "degree": 1,
+      "alpha": 10.0,
+      "cv_rmse": 1878.9772429424943,
+      "cv_rmse_std": 169.48782579908433
+    },
+    {
+      "degree": 1,
+      "alpha": 31.622776601683793,
+      "cv_rmse": 1916.263224284571,
+      "cv_rmse_std": 209.14216134358634
+    },
+    {
+      "degree": 1,
+      "alpha": 100.0,
+      "cv_rmse": 2187.8571044945925,
+      "cv_rmse_std": 307.72414860590334
+    },
+    {
+      "degree": 1,
+      "alpha": 316.2277660168379,
+      "cv_rmse": 3180.76409917049,
+      "cv_rmse_std": 446.115322979422
+    },
+    {
+      "degree": 1,
+      "alpha": 1000.0,
+      "cv_rmse": 4667.873398129835,
+      "cv_rmse_std": 551.34068783027
+    }
+  ],
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}
